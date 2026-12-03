@@ -86,7 +86,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-4",
+    topicId: "vong-4",
     partName: "CHƯƠNG 4 / VÒNG 4 – LUẬT HIẾN PHÁP",
     title: "1. Khái niệm, đối tượng và phương pháp điều chỉnh của Luật Hiến pháp",
     summary: "Luật Hiến pháp là ngành luật chủ đạo (luật gốc) trong hệ thống pháp luật Việt Nam, điều chỉnh những quan hệ xã hội cơ bản và quan trọng nhất gắn với chế độ chính trị, kinh tế, văn hóa, xã hội, quyền và nghĩa vụ cơ bản của công dân, tổ chức và hoạt động của bộ máy nhà nước. Phương pháp điều chỉnh chủ yếu là định hướng, cho phép, bắt buộc và cấm đoán.",
@@ -97,7 +97,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-4",
+    topicId: "vong-4",
     partName: "CHƯƠNG 4 / VÒNG 4 – LUẬT HIẾN PHÁP",
     title: "2. Quyền con người, quyền công dân và Bộ máy nhà nước (Hiến pháp 2013)",
     summary: "Quyền con người, quyền công dân về chính trị, dân sự, kinh tế, văn hóa, xã hội được công nhận, tôn trọng, bảo vệ và bảo đảm; chỉ bị hạn chế theo quy định của luật trong trường hợp cần thiết vì quốc phòng, an ninh quốc gia, trật tự an toàn xã hội, đạo đức xã hội, sức khỏe cộng đồng. Bộ máy nhà nước gồm: Quốc hội (lập hiến, lập pháp), Chủ tịch nước (nguyên thủ quốc gia), Chính phủ (hành pháp), Tòa án nhân dân (tư pháp), Viện kiểm sát nhân dân (công tố, kiểm sát tư pháp) và Chính quyền địa phương (HĐND, UBND).",
@@ -108,7 +108,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-5",
+    topicId: "vong-5",
     partName: "CHƯƠNG 5 / VÒNG 5 – LUẬT DÂN SỰ",
     title: "1. Khái niệm, đối tượng và phương pháp điều chỉnh của Luật Dân sự",
     summary: "Luật Dân sự điều chỉnh các quan hệ tài sản (vật, tiền, giấy tờ có giá, quyền tài sản mang tính hàng hóa - tiền tệ, đền bù tương đương) và quan hệ nhân thân (gắn liền với giá trị tinh thần như họ tên, hình ảnh, danh dự, nhân phẩm, không tính được thành tiền và không thể dịch chuyển) giữa các chủ thể bình đẳng về địa vị pháp lý. Phương pháp điều chỉnh đặc trưng là bình đẳng, tự do thỏa thuận, tự định đoạt và tự chịu trách nhiệm bằng tài sản.",
@@ -119,7 +119,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-5",
+    topicId: "vong-5",
     partName: "CHƯƠNG 5 / VÒNG 5 – LUẬT DÂN SỰ",
     title: "2. Giao dịch dân sự, Quyền sở hữu và Thừa kế (BLDS 2015)",
     summary: "Giao dịch dân sự có hiệu lực khi: chủ thể có năng lực phù hợp; hoàn toàn tự nguyện; mục đích và nội dung không vi phạm điều cấm của luật, không trái đạo đức xã hội; hình thức đúng quy định (nếu luật có yêu cầu). Quyền sở hữu bao gồm 3 quyền năng: chiếm hữu, sử dụng và định đoạt. Thừa kế gồm thừa kế theo di chúc (ưu tiên áp dụng nếu di chúc hợp pháp) và thừa kế theo pháp luật (chia đều theo các hàng thừa kế).",
@@ -131,7 +131,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-6",
+    topicId: "vong-6",
     partName: "CHƯƠNG 6 / VÒNG 6 – LUẬT HÌNH SỰ",
     title: "1. Khái niệm Tội phạm và Phân loại tội phạm (BLHS 2015)",
     summary: "Tội phạm là hành vi nguy hiểm cho xã hội được quy định trong Bộ luật Hình sự, do người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện một cách cố ý hoặc vô ý, xâm phạm các quan hệ xã hội được luật hình sự bảo vệ. Gồm 4 đặc điểm: tính nguy hiểm đáng kể cho xã hội, tính có lỗi, tính trái pháp luật hình sự và tính phải chịu hình phạt. Phân thành 4 loại dựa trên mức cao nhất của khung hình phạt: Ít nghiêm trọng (đến 3 năm tù), Nghiêm trọng (trên 3 đến 7 năm tù), Rất nghiêm trọng (trên 7 đến 15 năm tù), Đặc biệt nghiêm trọng (trên 15 đến 20 năm tù, chung thân hoặc tử hình).",
@@ -142,7 +142,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-6",
+    topicId: "vong-6",
     partName: "CHƯƠNG 6 / VÒNG 6 – LUẬT HÌNH SỰ",
     title: "2. Tuổi chịu trách nhiệm hình sự và Hệ thống hình phạt",
     summary: "Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm. Người từ đủ 14 tuổi đến dưới 16 tuổi chỉ chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng hoặc đặc biệt nghiêm trọng quy định tại một số điều luật cụ thể (như giết người, cố ý gây thương tích, hiếp dâm, cướp tài sản, mua bán trái phép chất ma túy...). Hệ thống hình phạt gồm 7 hình phạt chính (Cảnh cáo, Phạt tiền, Cải tạo không giam giữ, Trục xuất, Tù có thời hạn, Tù chung thân, Tử hình) và 7 hình phạt bổ sung.",
@@ -153,7 +153,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-7",
+    topicId: "vong-7",
     partName: "CHƯƠNG 7 / VÒNG 7 – LUẬT HÀNH CHÍNH",
     title: "1. Khái niệm, đối tượng điều chỉnh và Vi phạm hành chính",
     summary: "Luật Hành chính điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức và thực hiện hoạt động chấp hành và điều hành (quản lý hành chính nhà nước) bằng phương pháp mệnh lệnh đơn phương (bất bình đẳng về ý chí). Vi phạm hành chính là hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định pháp luật về quản lý nhà nước mà không phải là tội phạm và theo quy định phải bị xử phạt vi phạm hành chính.",
@@ -164,36 +164,7 @@ const DATA_LY_THUYET = [
     ]
   },
   {
-    topicId: "chuong-7",
+    topicId: "vong-7",
     partName: "CHƯƠNG 7 / VÒNG 7 – LUẬT HÀNH CHÍNH",
     title: "2. Độ tuổi và các hình thức xử phạt vi phạm hành chính",
-    summary: "Người từ đủ 14 tuổi đến dưới 16 tuổi bị xử phạt vi phạm hành chính về vi phạm hành chính do cố ý; người từ đủ 16 tuổi trở lên bị xử phạt vi phạm hành chính về mọi vi phạm hành chính. Các hình thức xử phạt chính bao gồm: Cảnh cáo; Phạt tiền; Tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn hoặc đình chỉ hoạt động có thời hạn; Tịch thu tang vật, phương tiện vi phạm hành chính; Trục xuất.",
-    example: "Một học sinh 15 tuổi cố ý điều khiển xe máy trên 50cc tham gia giao thông sẽ bị xử phạt vi phạm hành chính do hành vi thực hiện với lỗi cố ý.",
-    recall: [
-      { q: "Người từ đủ 14 đến dưới 16 tuổi bị xử phạt vi phạm hành chính khi thực hiện hành vi với hình thức lỗi nào?", a: "Chỉ bị xử phạt đối với vi phạm hành chính do lỗi cố ý." },
-      { q: "Kể tên các hình thức xử phạt chính trong xử phạt vi phạm hành chính?", a: "Cảnh cáo; Phạt tiền; Tước quyền sử dụng giấy phép/chứng chỉ hành nghề có thời hạn hoặc đình chỉ hoạt động có thời hạn; Tịch thu tang vật, phương tiện; Trục xuất." }
-    ]
-  },
-  {
-    topicId: "chuong-8",
-    partName: "CHƯƠNG 8 / VÒNG 8 – PHÒNG, CHỐNG THAM NHŨNG",
-    title: "1. Khái niệm, đặc điểm và các hành vi tham nhũng (Luật PCTN 2018)",
-    summary: "Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi. Đặc điểm gồm 3 yếu tố bắt buộc: (1) Chủ thể là người có chức vụ, quyền hạn (cả khu vực nhà nước và ngoài nhà nước); (2) Hành vi lợi dụng chức vụ, quyền hạn được giao; (3) Động cơ, mục đích vụ lợi (lợi ích vật chất hoặc tinh thần không chính đáng). Các hành vi điển hình: tham ô tài sản, nhận hối lộ, lạm dụng chức vụ quyền hạn chiếm đoạt tài sản, lạm quyền trong khi thi hành công vụ vì vụ lợi...",
-    example: "Một cán bộ địa chính cố tình kéo dài thời gian giải quyết hồ sơ cấp sổ đỏ để gợi ý, nhận tiền bôi trơn từ người dân là hành vi nhận hối lộ (tham nhũng).",
-    recall: [
-      { q: "Phân tích 3 yếu tố cấu thành đặc điểm của hành vi tham nhũng?", a: "1. Chủ thể là người có chức vụ, quyền hạn; 2. Lợi dụng chức vụ, quyền hạn được giao làm trái quy định; 3. Động cơ, mục đích vụ lợi." },
-      { q: "Hành vi tham nhũng chỉ xảy ra trong khu vực cơ quan nhà nước đúng hay sai? Tại sao?", a: "Sai. Theo Luật PCTN 2018, tham nhũng xảy ra cả trong khu vực ngoài nhà nước (doanh nghiệp, tổ chức khu vực ngoài nhà nước)." }
-    ]
-  },
-  {
-    topicId: "chuong-8",
-    partName: "CHƯƠNG 8 / VÒNG 8 – PHÒNG, CHỐNG THAM NHŨNG",
-    title: "2. Các biện pháp phòng ngừa tham nhũng và Kiểm soát tài sản, thu nhập",
-    summary: "Các biện pháp phòng ngừa chính gồm: công khai, minh bạch về tổ chức và hoạt động; xây dựng và thực hiện định mức, tiêu chuẩn, chế độ; thực hiện quy tắc ứng xử; chuyển đổi vị trí công tác; cải cách hành chính, ứng dụng công nghệ và thanh toán không dùng tiền mặt; kiểm soát tài sản, thu nhập của người có chức vụ, quyền hạn (kê khai lần đầu, kê khai hằng năm, kê khai bổ sung khi biến động từ 300 triệu đồng trở lên và kê khai phục vụ công tác cán bộ).",
-    example: "Cán bộ, công chức giữ chức vụ lãnh đạo hoặc làm công tác quản lý ngân sách, tài sản công phải thực hiện kê khai tài sản, thu nhập hằng năm để cơ quan có thẩm quyền giám sát.",
-    recall: [
-      { q: "Kể tên các biện pháp phòng ngừa tham nhũng theo Luật Phòng, chống tham nhũng 2018?", a: "Công khai minh bạch; định mức tiêu chuẩn chế độ; quy tắc ứng xử; chuyển đổi vị trí công tác; cải cách hành chính và thanh toán không dùng tiền mặt; kiểm soát tài sản, thu nhập." },
-      { q: "Có những phương thức kê khai tài sản, thu nhập nào và khi nào phải thực hiện kê khai bổ sung?", a: "Gồm 4 phương thức: kê khai lần đầu, hằng năm, bổ sung và phục vụ công tác cán bộ. Kê khai bổ sung khi có biến động tài sản, thu nhập trong năm có giá trị từ 300 triệu đồng trở lên." }
-    ]
-  }
-];
+    summary: "Người từ đủ 14 tuổi đến dưới 16 tuổi bị xử phạt vi phạm hành chính
