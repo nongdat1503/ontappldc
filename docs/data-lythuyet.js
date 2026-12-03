@@ -160,4 +160,40 @@ const DATA_LY_THUYET = [
     example: "Người điều khiển xe mô tô vượt đèn đỏ bị Cảnh sát giao thông lập biên bản và ra quyết định xử phạt hành chính.",
     recall: [
       { q: "Tại sao phương pháp điều chỉnh của Luật Hành chính lại mang tính bất bình đẳng về ý chí?", a: "Vì một bên nhân danh quyền lực nhà nước ra quyết định bắt buộc thi hành đối với bên còn lại (phương pháp mệnh lệnh đơn phương)." },
-      { q: "Điểm khác biệt cốt lõi giữa vi phạm hành chính và tội phạm hình sự là gì?", a: "Mức độ nguy hiểm cho xã hội thấp hơn (chưa đến mức là tội phạm) và không bị truy cứu trách nhiệm hình sự mà chỉ
+     { q: "Điểm khác biệt cốt lõi giữa vi phạm hành chính và tội phạm hình sự là gì?", a: "Mức độ nguy hiểm cho xã hội thấp hơn (chưa đến mức là tội phạm) và không bị truy cứu trách nhiệm hình sự mà chỉ bị xử phạt vi phạm hành chính." }
+    ]
+  },
+  {
+    topicId: "vong-7",
+    partName: "CHUONG 7 / VONG 7 - LUAT HANH CHINH",
+    title: "2. Độ tuổi và các hình thức xử phạt vi phạm hành chính",
+    summary: "Người từ đủ 14 tuổi đến dưới 16 tuổi bị xử phạt vi phạm hành chính về vi phạm hành chính do cố ý; người từ đủ 16 tuổi trở lên bị xử phạt vi phạm hành chính về mọi vi phạm hành chính. Các hình thức xử phạt chính bao gồm: Cảnh cáo; Phạt tiền; Tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn hoặc đình chỉ hoạt động có thời hạn; Tịch thu tang vật, phương tiện vi phạm hành chính; Trục xuất.",
+    example: "Một học sinh 15 tuổi cố ý điều khiển xe máy trên 50cc tham gia giao thông sẽ bị xử phạt vi phạm hành chính do hành vi thực hiện với lỗi cố ý.",
+    recall: [
+      { q: "Người từ đủ 14 đến dưới 16 tuổi bị xử phạt vi phạm hành chính khi thực hiện hành vi với hình thức lỗi nào?", a: "Chỉ bị xử phạt đối với vi phạm hành chính do lỗi cố ý." },
+      { q: "Kể tên các hình thức xử phạt chính trong xử phạt vi phạm hành chính?", a: "Cảnh cáo; Phạt tiền; Tước quyền sử dụng giấy phép/chứng chỉ hành nghề có thời hạn hoặc đình chỉ hoạt động có thời hạn; Tịch thu tang vật, phương tiện; Trục xuất." }
+    ]
+  },
+  {
+    topicId: "vong-8",
+    partName: "CHUONG 8 / VONG 8 - PHONG, CHONG THAM NHUNG",
+    title: "1. Khái niệm, đặc điểm và các hành vi tham nhũng (Luật PCTN 2018)",
+    summary: "Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi. Đặc điểm gồm 3 yếu tố bắt buộc: (1) Chủ thể là người có chức vụ, quyền hạn (cả khu vực nhà nước và ngoài nhà nước); (2) Hành vi lợi dụng chức vụ, quyền hạn được giao; (3) Động cơ, mục đích vụ lợi (lợi ích vật chất hoặc tinh thần không chính đáng). Các hành vi điển hình: tham ô tài sản, nhận hối lộ, lạm dụng chức vụ quyền hạn chiếm đoạt tài sản, lạm quyền trong khi thi hành công vụ vì vụ lợi...",
+    example: "Một cán bộ địa chính cố tình kéo dài thời gian giải quyết hồ sơ cấp sổ đỏ để gợi ý, nhận tiền bôi trơn từ người dân là hành vi nhận hối lộ (tham nhũng).",
+    recall: [
+      { q: "Phân tích 3 yếu tố cấu thành đặc điểm của hành vi tham nhũng?", a: "1. Chủ thể là người có chức vụ, quyền hạn; 2. Lợi dụng chức vụ, quyền hạn được giao làm trái quy định; 3. Động cơ, mục đích vụ lợi." },
+      { q: "Hành vi tham nhũng chỉ xảy ra trong khu vực cơ quan nhà nước đúng hay sai? Tại sao?", a: "Sai. Theo Luật PCTN 2018, tham nhũng xảy ra cả trong khu vực ngoài nhà nước (doanh nghiệp, tổ chức khu vực ngoài nhà nước)." }
+    ]
+  },
+  {
+    topicId: "vong-8",
+    partName: "CHUONG 8 / VONG 8 - PHONG, CHONG THAM NHUNG",
+    title: "2. Các biện pháp phòng ngừa tham nhũng và Kiểm soát tài sản, thu nhập",
+    summary: "Các biện pháp phòng ngừa chính gồm: công khai, minh bạch về tổ chức và hoạt động; xây dựng và thực hiện định mức, tiêu chuẩn, chế độ; thực hiện quy tắc ứng xử; chuyển đổi vị trí công tác; cải cách hành chính, ứng dụng công nghệ và thanh toán không dùng tiền mặt; kiểm soát tài sản, thu nhập của người có chức vụ, quyền hạn (kê khai lần đầu, kê khai hằng năm, kê khai bổ sung khi biến động từ 300 triệu đồng trở lên và kê khai phục vụ công tác cán bộ).",
+    example: "Cán bộ, công chức giữ chức vụ lãnh đạo hoặc làm công tác quản lý ngân sách, tài sản công phải thực hiện kê khai tài sản, thu nhập hằng năm để cơ quan có thẩm quyền giám sát.",
+    recall: [
+      { q: "Kể tên các biện pháp phòng ngừa tham nhũng theo Luật Phòng, chống tham nhũng 2018?", a: "Công khai minh bạch; định mức tiêu chuẩn chế độ; quy tắc ứng xử; chuyển đổi vị trí công tác; cải cách hành chính và thanh toán không dùng tiền mặt; kiểm soát tài sản, thu nhập." },
+      { q: "Có những phương thức kê khai tài sản, thu nhập nào và khi nào phải thực hiện kê khai bổ sung?", a: "Gồm 4 phương thức: kê khai lần đầu, hằng năm, bổ sung và phục vụ công tác cán bộ. Kê khai bổ sung khi có biến động tài sản, thu nhập trong năm có giá trị từ 300 triệu đồng trở lên." }
+    ]
+  }
+];
