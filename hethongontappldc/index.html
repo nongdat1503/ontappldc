@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống Ôn tập Pháp luật Đại cương</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="hero">
+      <h1>⚖️ Ôn tập Pháp luật Đại cương</h1>
+      <p>Hệ thống học tập tích hợp: Lý thuyết tóm tắt • Bài tập luyện tập • Thi thử chuẩn cấu trúc</p>
+    </header>
+
+    <!-- Điều hướng Tab -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="theory">📖 1. Lý thuyết</button>
+      <button class="tab-btn" data-tab="practice">✍️ 2. Bài tập</button>
+      <button class="tab-btn" data-tab="exam">⏱️ 3. Kiểm tra</button>
+    </nav>
+
+    <!-- Bộ lọc chọn các phần (Dùng chung cho Lý thuyết & Bài tập) -->
+    <section class="panel" id="filter-panel">
+      <div class="panel-header">
+        <strong>📌 Tích chọn các phần / chương muốn học:</strong>
+        <div class="filter-actions">
+          <button type="button" class="btn-sm" id="btn-select-all">Chọn tất cả</button>
+          <button type="button" class="btn-sm" id="btn-deselect-all">Bỏ chọn hết</button>
+        </div>
+      </div>
+      <div class="checkbox-grid" id="topic-checkboxes"></div>
+    </section>
+
+    <!-- TAB 1: LÝ THUYẾT -->
+    <main id="tab-theory" class="tab-content active">
+      <div id="theory-container"></div>
+    </main>
+
+    <!-- TAB 2: BÀI TẬP -->
+    <main id="tab-practice" class="tab-content">
+      <div class="panel control-bar">
+        <div class="control-group">
+          <label><input type="checkbox" id="shuffle-practice"> Trộn ngẫu nhiên câu hỏi</label>
+          <span class="badge" id="practice-count">0 câu hỏi được chọn</span>
+        </div>
+        <button class="primary" id="btn-start-practice">Bắt đầu làm bài tập</button>
+      </div>
+      <div id="practice-area"></div>
+    </main>
+
+    <!-- TAB 3: KIỂM TRA -->
+    <main id="tab-exam" class="tab-content">
+      <div class="panel" id="exam-setup">
+        <h3>Cấu hình bài kiểm tra</h3>
+        <p class="muted">Đề thi được rút ngẫu nhiên từ ngân hàng câu hỏi (tối đa 50 câu, thời gian 60 phút, thang điểm 10).</p>
+        <div class="exam-options">
+          <label>
+            Phạm vi đề kiểm tra:
+            <select id="exam-scope">
+              <option value="all">Toàn bộ các chương (Chuẩn đề thi 50 câu / 60 phút)</option>
+              <option value="selected">Chỉ lấy từ các phần đang tích chọn ở trên</option>
+            </select>
+          </label>
+          <label>
+            Số lượng câu hỏi:
+            <select id="exam-limit">
+              <option value="50">50 câu (60 phút - Chuẩn thi hết môn)</option>
+              <option value="30">30 câu (35 phút - Ôn tập nhanh)</option>
+              <option value="15">15 câu (15 phút - Kiểm tra 15p)</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary" id="btn-start-exam" style="margin-top: 14px;">🚀 Bắt đầu tính giờ làm bài</button>
+      </div>
+
+      <div id="exam-running" class="hidden">
+        <div class="sticky-timer">
+          <span>⏳ Thời gian còn lại: <b id="timer-display">60:00</b></span>
+          <span>Đã làm: <b id="exam-progress">0/50</b></span>
+          <button class="primary btn-sm" id="btn-submit-exam">Nộp bài</button>
+        </div>
+        <div id="exam-questions"></div>
+      </div>
+
+      <div id="exam-result" class="panel hidden"></div>
+    </main>
+  </div>
+
+  <!-- Nhúng 2 file dữ liệu riêng biệt -->
+  <script src="data-lythuyet.js"></script>
+  <script src="data-cauhoi.js"></script>
+
+  <!-- Logic điều khiển ứng dụng -->
+  <script>
+    // Lấy danh sách chủ đề duy nhất từ cả 2 nguồn dữ liệu
+    const ALL_TOPICS = [
+      { id: "phan-1", title: "Phần I / Vòng 1: Khái niệm, đặc trưng Nhà nước & Pháp luật" },
+      { id: "phan-2", title: "Phần II: Văn bản quy phạm pháp luật" },
+      { id: "phan-3", title: "Phần III / Vòng 2: Quy phạm pháp luật" },
+      { id: "phan-4", title: "Phần IV / Vòng 2: Quan hệ pháp luật" },
+      { id: "phan-5", title: "Phần V / Vòng 3: Thực hiện & Áp dụng pháp luật" },
+      { id: "phan-6", title: "Phần VI & VII / Vòng 3: Vi phạm pháp luật & Trách nhiệm pháp lý" },
+      { id: "vong-4", title: "Chương 4 / Vòng 4: Luật Hiến pháp" },
+      { id: "vong-5", title: "Chương 5 / Vòng 5: Luật Dân sự" },
+      { id: "vong-6", title: "Chương 6 / Vòng 6: Luật Hình sự" },
+      { id: "vong-7", title: "Chương 7 / Vòng 7: Luật Hành chính" },
+      { id: "vong-8", title: "Chương 8 / Vòng 8: Phòng, chống tham nhũng" }
+    ];
+
+    let selectedTopics = new Set(ALL_TOPICS.map(t => t.id));
+    let examTimer = null;
+    let examQuestionsList = [];
+    let examAnswers = {};
+
+    // 1. Khởi tạo Checkbox chọn phần
+    function initCheckboxes() {
+      const container = document.getElementById('topic-checkboxes');
+      container.innerHTML = '';
+      ALL_TOPICS.forEach(topic => {
+        const label = document.createElement('label');
+        label.className = 'chk-item';
+        label.innerHTML = `
+          <input type="checkbox" value="${topic.id}" ${selectedTopics.has(topic.id) ? 'checked' : ''}>
+          <span>${topic.title}</span>
+        `;
+        label.querySelector('input').addEventListener('change', (e) => {
+          if (e.target.checked) selectedTopics.add(topic.id);
+          else selectedTopics.delete(topic.id);
+          onFilterChange();
+        });
+        container.appendChild(label);
+      });
+    }
+
+    document.getElementById('btn-select-all').onclick = () => {
+      selectedTopics = new Set(ALL_TOPICS.map(t => t.id));
+      initCheckboxes();
+      onFilterChange();
+    };
+
+    document.getElementById('btn-deselect-all').onclick = () => {
+      selectedTopics.clear();
+      initCheckboxes();
+      onFilterChange();
+    };
+
+    function onFilterChange() {
+      renderTheory();
+      updatePracticeCount();
+    }
+
+    // 2. Chuyển đổi Tab
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        const tabId = btn.dataset.tab;
+        document.getElementById('tab-' + tabId).classList.add('active');
+        
+        // Ẩn bộ lọc khi đang làm bài thi
+        const filterPanel = document.getElementById('filter-panel');
+        if (tabId === 'exam' && !document.getElementById('exam-running').classList.contains('hidden')) {
+          filterPanel.classList.add('hidden');
+        } else {
+          filterPanel.classList.remove('hidden');
+        }
+      });
+    });
+
+    // 3. Hiển thị Lý thuyết
+    function renderTheory() {
+      const container = document.getElementById('theory-container');
+      const filtered = DATA_LY_THUYET.filter(item => selectedTopics.has(item.topicId));
+      
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="panel muted">Vui lòng tích chọn ít nhất một phần ở trên để xem nội dung lý thuyết.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(sec => `
+        <article class="panel theory-card">
+          <div class="topic-badge">${sec.partName}</div>
+          <h2>${sec.title}</h2>
+          <div class="theory-box core">
+            <strong>💡 Tóm tắt cốt lõi:</strong>
+            <p>${sec.summary}</p>
+          </div>
+          ${sec.example ? `
+          <div class="theory-box example">
+            <strong>📌 Ví dụ dễ hiểu:</strong>
+            <p>${sec.example}</p>
+          </div>` : ''}
+          ${sec.recall && sec.recall.length ? `
+          <div class="theory-box recall">
+            <strong>🧠 Câu hỏi tự kiểm tra trí nhớ (Active Recall):</strong>
+            <ul>
+              ${sec.recall.map(q => `<li><b>Hỏi:</b> ${q.q} <br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('hidden')">👁️ Xem gợi ý trả lời</span><div class="recall-ans hidden">${q.a}</div></li>`).join('')}
+            </ul>
+          </div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    // 4. Chế độ Bài tập (Luyện tập từng câu, hiện đáp án & giải thích ngay)
+    function updatePracticeCount() {
+      const count = DATA_CAU_HOI.filter(q => selectedTopics.has(q.topicId)).length;
+      document.getElementById('practice-count').textContent = `${count} câu hỏi được chọn`;
+    }
+
+    document.getElementById('btn-start-practice').onclick = () => {
+      let pool = DATA_CAU_HOI.filter(q => selectedTopics.has(q.topicId));
+      if (pool.length === 0) {
+        alert('Bạn chưa chọn phần nào có câu hỏi!');
+        return;
+      }
+      if (document.getElementById('shuffle-practice').checked) {
+        pool = [...pool].sort(() => Math.random() - 0.5);
+      }
+
+      const area = document.getElementById('practice-area');
+      const letters = ['A', 'B', 'C', 'D'];
+      area.innerHTML = pool.map((q, idx) => `
+        <div class="panel q-card" id="prac-q-${idx}">
+          <div class="small muted">${q.section}</div>
+          <h3>Câu ${idx + 1}. ${q.q}</h3>
+          <div class="opts-list">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="opt-btn" onclick="checkPracticeAnswer(${idx}, ${oIdx}, ${q.a}, this)">
+                <b>${letters[oIdx]}.</b> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="feedback hidden" id="prac-fb-${idx}">
+            <b>Giải thích:</b> ${q.exp}
+          </div>
+        </div>
+      `).join('');
+    };
+
+    window.checkPracticeAnswer = (qIdx, chosenIdx, correctIdx, btnEl) => {
+      const card = document.getElementById(`prac-q-${qIdx}`);
+      const buttons = card.querySelectorAll('.opt-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correctIdx) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const fb = document.getElementById(`prac-fb-${qIdx}`);
+      fb.classList.remove('hidden');
+      fb.classList.add(chosenIdx === correctIdx ? 'good' : 'bad');
+    };
+
+    // 5. Chế độ Kiểm tra (Tính giờ, nộp bài mới chấm)
+// Thay thế hàm xử lý sự kiện #btn-start-exam trong index.html bằng đoạn sau:
+document.getElementById('btn-start-exam').onclick = () => {
+  const scope = document.getElementById('exam-scope').value;
+  const EXAM_TOTAL = 50; // Luôn xáo trộn ngẫu nhiên 50 câu hỏi
+
+  let pool = scope === 'all'
+    ? [...DATA_CAU_HOI]
+    : DATA_CAU_HOI.filter(q => selectedTopics.has(q.topicId));
+
+  if (pool.length === 0) {
+    alert('Không có câu hỏi nào trong phạm vi bạn đã chọn!');
+    return;
+  }
+
+  // Thuật toán xáo trộn Fisher-Yates chuẩn ngẫu nhiên
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  examQuestionsList = pool.slice(0, Math.min(EXAM_TOTAL, pool.length));
+  examAnswers = {};
+
+  document.getElementById('filter-panel').classList.add('hidden');
+  document.getElementById('exam-setup').classList.add('hidden');
+  document.getElementById('exam-result').classList.add('hidden');
+  document.getElementById('exam-running').classList.remove('hidden');
+
+  renderExamQuestions();
+  // Thời gian làm bài 60 phút cho đề 50 câu
+  startTimer(60 * 60);
+};
+
+    function renderExamQuestions() {
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('exam-progress').textContent = `0/${examQuestionsList.length}`;
+      const container = document.getElementById('exam-questions');
+      container.innerHTML = examQuestionsList.map((q, idx) => `
+        <div class="panel q-card">
+          <div class="small muted">${q.section}</div>
+          <h3>Câu ${idx + 1}. ${q.q}</h3>
+          <div class="opts-list">
+            ${q.opts.map((opt, oIdx) => `
+              <label class="opt-radio">
+                <input type="radio" name="exam_q_${idx}" value="${oIdx}" onchange="recordExamAns(${idx}, ${oIdx})">
+                <span><b>${letters[oIdx]}.</b> ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.recordExamAns = (qIdx, oIdx) => {
+      examAnswers[qIdx] = oIdx;
+      document.getElementById('exam-progress').textContent = `${Object.keys(examAnswers).length}/${examQuestionsList.length}`;
+    };
+
+    function startTimer(seconds) {
+      clearInterval(examTimer);
+      let rem = seconds;
+      const display = document.getElementById('timer-display');
+      examTimer = setInterval(() => {
+        rem--;
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        display.textContent = `${m}:${s}`;
+        if (rem <= 0) {
+          clearInterval(examTimer);
+          alert('Hết giờ làm bài! Hệ thống tự động nộp bài.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    document.getElementById('btn-submit-exam').onclick = () => {
+      if (confirm('Bạn có chắc chắn muốn nộp bài kiểm tra không?')) {
+        submitExam();
+      }
+    };
+
+    function submitExam() {
+      clearInterval(examTimer);
+      document.getElementById('exam-running').classList.add('hidden');
+      document.getElementById('filter-panel').classList.remove('hidden');
+      
+      let correctCount = 0;
+      const letters = ['A', 'B', 'C', 'D'];
+      
+      const reviewHtml = examQuestionsList.map((q, idx) => {
+        const userAns = examAnswers[idx];
+        const isRight = userAns === q.a;
+        if (isRight) correctCount++;
+        return `
+          <div class="review-item ${isRight ? 'good' : 'bad'}">
+            <b>Câu ${idx + 1}: ${q.q}</b>
+            <p>Bạn chọn: <b>${userAns !== undefined ? letters[userAns] + '. ' + q.opts[userAns] : 'Bỏ trống'}</b></p>
+            <p>Đáp án đúng: <b>${letters[q.a]}. ${q.opts[q.a]}</b></p>
+            <p class="small"><i>Giải thích: ${q.exp}</i></p>
+          </div>
+        `;
+      }).join('');
+
+      const score10 = ((correctCount / examQuestionsList.length) * 10).toFixed(2);
+      const resBox = document.getElementById('exam-result');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <h2>📊 Kết quả bài kiểm tra</h2>
+        <div class="score-big">${score10} / 10 điểm</div>
+        <p>Số câu đúng: <b>${correctCount} / ${examQuestionsList.length}</b> câu</p>
+        <button class="primary" onclick="location.reload()">Làm đề mới</button>
+        <hr style="margin: 18px 0; border: 0; border-top: 1px solid #dce4f0;">
+        <h3>Chi tiết bài làm:</h3>
+        ${reviewHtml}
+      `;
+      resBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Khởi chạy ban đầu
+    initCheckboxes();
+    renderTheory();
+    updatePracticeCount();
+  </script>
+</body>
+</html>
